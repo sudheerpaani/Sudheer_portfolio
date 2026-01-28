@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Sudheer Portfolio</title>
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        .dark .glass {
+            background: rgba(30, 41, 59, 0.8);
+        }
+    </style>
+</head>
+<body class="font-inter bg-slate-100 dark:bg-slate-900 min-h-screen">
+    
+    <!-- Login Page -->
+    <div id="login-page" class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-md">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-primary-100 dark:bg-primary-900/50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="shield" class="w-8 h-8 text-primary-600 dark:text-primary-400"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-slate-800 dark:text-white">Admin Login</h1>
+                    <p class="text-slate-500 dark:text-slate-400 mt-2">Sign in to access the dashboard</p>
+                </div>
+                
+                <form id="login-form" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Username or Email</label>
+                        <input type="text" id="login-username" required
+                            class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-primary-500 outline-none text-slate-800 dark:text-white"
+                            placeholder="admin">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Password</label>
+                        <input type="password" id="login-password" required
+                            class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-primary-500 outline-none text-slate-800 dark:text-white"
+                            placeholder="••••••••">
+                    </div>
+                    
+                    <div id="login-error" class="hidden p-3 bg-red-100 dark:bg-red-900/50 text-red-700 dark:text-red-300 rounded-lg text-sm"></div>
+                    
+                    <button type="submit" id="login-btn"
+                        class="w-full py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-xl font-semibold transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="log-in" class="w-5 h-5"></i>
+                        Sign In
+                    </button>
+                </form>
+                
+                <div class="mt-6 text-center">
+                    <a href="/" class="text-sm text-slate-500 hover:text-primary-600 transition-colors">
+                        ← Back to Portfolio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Dashboard Page -->
+    <div id="dashboard-page" class="hidden">
+        <!-- Sidebar -->
+        <aside class="fixed left-0 top-0 h-full w-64 bg-white dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 z-40 hidden lg:block">
+            <div class="p-6">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 bg-primary-100 dark:bg-primary-900/50 rounded-xl flex items-center justify-center">
+                        <i data-lucide="shield" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-slate-800 dark:text-white">Admin Panel</h2>
+                        <p class="text-xs text-slate-500">Portfolio Dashboard</p>
+                    </div>
+                </div>
+                
+                <nav class="space-y-2">
+                    <button onclick="showSection('overview')" class="nav-btn active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-colors">
+                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                        Overview
+                    </button>
+                    <button onclick="showSection('visitors')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-colors">
+                        <i data-lucide="users" class="w-5 h-5"></i>
+                        Visitors
+                    </button>
+                    <button onclick="showSection('messages')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-colors">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                        Messages
+                        <span id="unread-badge" class="hidden ml-auto px-2 py-0.5 bg-red-500 text-white text-xs rounded-full">0</span>
+                    </button>
+                    <button onclick="showSection('analytics')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-colors">
+                        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                        Analytics
+                    </button>
+                </nav>
+            </div>
+            
+            <div class="absolute bottom-0 left-0 right-0 p-6 border-t border-slate-200 dark:border-slate-700">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 bg-slate-200 dark:bg-slate-700 rounded-full flex items-center justify-center">
+                        <i data-lucide="user" class="w-5 h-5 text-slate-600 dark:text-slate-300"></i>
+                    </div>
+                    <div>
+                        <p id="admin-name" class="font-medium text-slate-800 dark:text-white text-sm">Admin</p>
+                        <p id="admin-email" class="text-xs text-slate-500">admin@example.com</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="w-full flex items-center gap-2 px-4 py-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors text-sm">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    Logout
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="lg:ml-64 min-h-screen">
+            <!-- Header -->
+            <header class="sticky top-0 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-b border-slate-200 dark:border-slate-700 z-30">
+                <div class="flex items-center justify-between px-6 py-4">
+                    <div class="flex items-center gap-4">
+                        <button id="mobile-menu-toggle" class="lg:hidden p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg">
+                            <i data-lucide="menu" class="w-5 h-5"></i>
+                        </button>
+                        <h1 id="page-title" class="text-xl font-bold text-slate-800 dark:text-white">Dashboard Overview</h1>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <button onclick="refreshData()" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors" title="Refresh">
+                            <i data-lucide="refresh-cw" class="w-5 h-5 text-slate-600 dark:text-slate-300"></i>
+                        </button>
+                        <button id="theme-toggle" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors">
+                            <i data-lucide="sun" class="w-5 h-5 dark:hidden text-amber-500"></i>
+                            <i data-lucide="moon" class="w-5 h-5 hidden dark:block text-slate-300"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Content Sections -->
+            <div class="p-6">
+                <!-- Overview Section -->
+                <section id="section-overview" class="space-y-6">
+                    <!-- Stats Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="p-3 bg-blue-100 dark:bg-blue-900/50 rounded-xl">
+                                    <i data-lucide="users" class="w-6 h-6 text-blue-600 dark:text-blue-400"></i>
+                                </div>
+                                <span class="text-xs text-green-600 bg-green-100 dark:bg-green-900/50 px-2 py-1 rounded-full">All time</span>
+                            </div>
+                            <p id="stat-total" class="text-3xl font-bold text-slate-800 dark:text-white">0</p>
+                            <p class="text-sm text-slate-500">Total Visitors</p>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="p-3 bg-purple-100 dark:bg-purple-900/50 rounded-xl">
+                                    <i data-lucide="user-check" class="w-6 h-6 text-purple-600 dark:text-purple-400"></i>
+                                </div>
+                                <span class="text-xs text-purple-600 bg-purple-100 dark:bg-purple-900/50 px-2 py-1 rounded-full">Unique</span>
+                            </div>
+                            <p id="stat-unique" class="text-3xl font-bold text-slate-800 dark:text-white">0</p>
+                            <p class="text-sm text-slate-500">Unique Visitors</p>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="p-3 bg-green-100 dark:bg-green-900/50 rounded-xl">
+                                    <i data-lucide="calendar" class="w-6 h-6 text-green-600 dark:text-green-400"></i>
+                                </div>
+                                <span class="text-xs text-green-600 bg-green-100 dark:bg-green-900/50 px-2 py-1 rounded-full">Today</span>
+                            </div>
+                            <p id="stat-today" class="text-3xl font-bold text-slate-800 dark:text-white">0</p>
+                            <p class="text-sm text-slate-500">Today's Visitors</p>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="p-3 bg-amber-100 dark:bg-amber-900/50 rounded-xl">
+                                    <i data-lucide="mail" class="w-6 h-6 text-amber-600 dark:text-amber-400"></i>
+                                </div>
+                                <span id="stat-unread-badge" class="text-xs text-red-600 bg-red-100 dark:bg-red-900/50 px-2 py-1 rounded-full">0 unread</span>
+                            </div>
+                            <p id="stat-messages" class="text-3xl font-bold text-slate-800 dark:text-white">0</p>
+                            <p class="text-sm text-slate-500">Total Messages</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Visitors & Quick Stats -->
+                    <div class="grid lg:grid-cols-3 gap-6">
+                        <!-- Recent Visitors -->
+                        <div class="lg:col-span-2 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700">
+                            <div class="p-6 border-b border-slate-200 dark:border-slate-700">
+                                <h3 class="font-bold text-slate-800 dark:text-white">Recent Visitors</h3>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead class="bg-slate-50 dark:bg-slate-700/50">
+                                        <tr>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">IP Address</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">Location</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">Device</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">Time</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recent-visitors-table" class="divide-y divide-slate-200 dark:divide-slate-700">
+                                        <tr>
+                                            <td colspan="4" class="px-6 py-8 text-center text-slate-500">Loading...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Stats -->
+                        <div class="space-y-6">
+                            <!-- Top Countries -->
+                            <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700">
+                                <h3 class="font-bold text-slate-800 dark:text-white mb-4">Top Countries</h3>
+                                <div id="top-countries" class="space-y-3">
+                                    <p class="text-slate-500 text-sm">Loading...</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Browser Stats -->
+                            <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700">
+                                <h3 class="font-bold text-slate-800 dark:text-white mb-4">Browsers</h3>
+                                <div id="browser-stats" class="space-y-3">
+                                    <p class="text-slate-500 text-sm">Loading...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Visitors Section -->
+                <section id="section-visitors" class="hidden">
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700">
+                        <div class="p-6 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                            <h3 class="font-bold text-slate-800 dark:text-white">All Visitors</h3>
+                            <div class="flex items-center gap-2">
+                                <button onclick="exportVisitors()" class="px-4 py-2 text-sm bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-lg transition-colors flex items-center gap-2">
+                                    <i data-lucide="download" class="w-4 h-4"></i>
+                                    Export
+                                </button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-slate-50 dark:bg-slate-700/50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">ID</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">IP Address</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">Location</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">Browser</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">OS</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">Device</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="all-visitors-table" class="divide-y divide-slate-200 dark:divide-slate-700">
+                                    <tr>
+                                        <td colspan="7" class="px-6 py-8 text-center text-slate-500">Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="visitors-pagination" class="p-4 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                            <p class="text-sm text-slate-500">Showing <span id="visitors-showing">0</span> of <span id="visitors-total">0</span> visitors</p>
+                            <div class="flex gap-2">
+                                <button onclick="loadVisitors(currentVisitorsPage - 1)" id="visitors-prev" class="px-3 py-1 bg-slate-100 dark:bg-slate-700 rounded disabled:opacity-50" disabled>Previous</button>
+                                <button onclick="loadVisitors(currentVisitorsPage + 1)" id="visitors-next" class="px-3 py-1 bg-slate-100 dark:bg-slate-700 rounded disabled:opacity-50" disabled>Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Messages Section -->
+                <section id="section-messages" class="hidden">
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700">
+                        <div class="p-6 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                            <h3 class="font-bold text-slate-800 dark:text-white">Contact Messages</h3>
+                            <div class="flex items-center gap-2">
+                                <label class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+                                    <input type="checkbox" id="unread-filter" onchange="loadMessages(1)" class="rounded">
+                                    Unread only
+                                </label>
+                            </div>
+                        </div>
+                        <div id="messages-list" class="divide-y divide-slate-200 dark:divide-slate-700">
+                            <div class="p-6 text-center text-slate-500">Loading...</div>
+                        </div>
+                        <div id="messages-pagination" class="p-4 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                            <p class="text-sm text-slate-500">Showing <span id="messages-showing">0</span> of <span id="messages-total">0</span> messages</p>
+                            <div class="flex gap-2">
+                                <button onclick="loadMessages(currentMessagesPage - 1)" id="messages-prev" class="px-3 py-1 bg-slate-100 dark:bg-slate-700 rounded disabled:opacity-50" disabled>Previous</button>
+                                <button onclick="loadMessages(currentMessagesPage + 1)" id="messages-next" class="px-3 py-1 bg-slate-100 dark:bg-slate-700 rounded disabled:opacity-50" disabled>Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Analytics Section -->
+                <section id="section-analytics" class="hidden">
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <!-- Device Stats -->
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700">
+                            <h3 class="font-bold text-slate-800 dark:text-white mb-6">Device Distribution</h3>
+                            <div id="device-stats" class="space-y-4">
+                                <p class="text-slate-500">Loading...</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Daily Visits Chart Placeholder -->
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700">
+                            <h3 class="font-bold text-slate-800 dark:text-white mb-6">Daily Visits (Last 30 Days)</h3>
+                            <div id="daily-visits" class="space-y-2 max-h-80 overflow-y-auto">
+                                <p class="text-slate-500">Loading...</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Message Modal -->
+    <div id="message-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-hidden">
+            <div class="p-6 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                <h3 class="font-bold text-slate-800 dark:text-white">Message Details</h3>
+                <button onclick="closeMessageModal()" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="message-modal-content" class="p-6 overflow-y-auto">
+                <!-- Content loaded dynamically -->
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // State
+        let authToken = localStorage.getItem('admin_token');
+        let adminInfo = JSON.parse(localStorage.getItem('admin_info') || '{}');
+        let currentVisitorsPage = 1;
+        let currentMessagesPage = 1;
+        let dashboardData = null;
+        
+        // API Base URL
+        const API_BASE = '/api';
+        
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        
+        const getTheme = () => localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const applyTheme = (theme) => {
+            html.classList.toggle('dark', theme === 'dark');
+            localStorage.setItem('theme', theme);
+        };
+        applyTheme(getTheme());
+        
+        themeToggle?.addEventListener('click', () => {
+            applyTheme(html.classList.contains('dark') ? 'light' : 'dark');
+            lucide.createIcons();
+        });
+        
+        // Check authentication
+        function checkAuth() {
+            if (authToken) {
+                showDashboard();
+                loadDashboard();
+            } else {
+                showLogin();
+            }
+        }
+        
+        function showLogin() {
+            document.getElementById('login-page').classList.remove('hidden');
+            document.getElementById('dashboard-page').classList.add('hidden');
+        }
+        
+        function showDashboard() {
+            document.getElementById('login-page').classList.add('hidden');
+            document.getElementById('dashboard-page').classList.remove('hidden');
+            
+            if (adminInfo.username) {
+                document.getElementById('admin-name').textContent = adminInfo.username;
+                document.getElementById('admin-email').textContent = adminInfo.email || '';
+            }
+        }
+        
+        // Login form
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+            const errorDiv = document.getElementById('login-error');
+            const btn = document.getElementById('login-btn');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> Signing in...';
+            lucide.createIcons();
+            errorDiv.classList.add('hidden');
+            
+            try {
+                const response = await fetch(`${API_BASE}/admin/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    authToken = data.token;
+                    adminInfo = data.admin;
+                    localStorage.setItem('admin_token', authToken);
+                    localStorage.setItem('admin_info', JSON.stringify(adminInfo));
+                    showDashboard();
+                    loadDashboard();
+                } else {
+                    errorDiv.textContent = data.message || 'Login failed';
+                    errorDiv.classList.remove('hidden');
+                }
+            } catch (error) {
+                errorDiv.textContent = 'Connection error. Please try again.';
+                errorDiv.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i data-lucide="log-in" class="w-5 h-5"></i> Sign In';
+                lucide.createIcons();
+            }
+        });
+        
+        // Logout
+        async function logout() {
+            try {
+                await fetch(`${API_BASE}/admin/logout`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+            } catch (e) {}
+            
+            authToken = null;
+            adminInfo = {};
+            localStorage.removeItem('admin_token');
+            localStorage.removeItem('admin_info');
+            showLogin();
+        }
+        
+        // API helper
+        async function apiCall(endpoint, options = {}) {
+            const response = await fetch(`${API_BASE}${endpoint}`, {
+                ...options,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${authToken}`,
+                    ...options.headers
+                }
+            });
+            
+            if (response.status === 401) {
+                logout();
+                throw new Error('Session expired');
+            }
+            
+            return response.json();
+        }
+        
+        // Load dashboard data
+        async function loadDashboard() {
+            try {
+                dashboardData = await apiCall('/admin/dashboard');
+                
+                if (dashboardData.success) {
+                    updateDashboardUI(dashboardData);
+                }
+            } catch (error) {
+                console.error('Failed to load dashboard:', error);
+            }
+        }
+        
+        function updateDashboardUI(data) {
+            const { stats, recent_visitors, top_countries, browser_stats, device_stats, daily_visits } = data;
+            
+            // Update stats
+            document.getElementById('stat-total').textContent = stats.total_visitors.toLocaleString();
+            document.getElementById('stat-unique').textContent = stats.unique_visitors.toLocaleString();
+            document.getElementById('stat-today').textContent = stats.today_visitors.toLocaleString();
+            document.getElementById('stat-messages').textContent = stats.total_messages.toLocaleString();
+            document.getElementById('stat-unread-badge').textContent = `${stats.unread_messages} unread`;
+            
+            // Update unread badge in nav
+            const unreadBadge = document.getElementById('unread-badge');
+            if (stats.unread_messages > 0) {
+                unreadBadge.textContent = stats.unread_messages;
+                unreadBadge.classList.remove('hidden');
+            } else {
+                unreadBadge.classList.add('hidden');
+            }
+            
+            // Recent visitors table
+            const recentTable = document.getElementById('recent-visitors-table');
+            if (recent_visitors.length > 0) {
+                recentTable.innerHTML = recent_visitors.map(v => `
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50">
+                        <td class="px-6 py-4 text-sm text-slate-800 dark:text-slate-200">${v.ip_address}</td>
+                        <td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">${v.city || v.country || 'Unknown'}</td>
+                        <td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">${v.browser} / ${v.device_type}</td>
+                        <td class="px-6 py-4 text-sm text-slate-500">${formatDate(v.visited_at)}</td>
+                    </tr>
+                `).join('');
+            } else {
+                recentTable.innerHTML = '<tr><td colspan="4" class="px-6 py-8 text-center text-slate-500">No visitors yet</td></tr>';
+            }
+            
+            // Top countries
+            const countriesDiv = document.getElementById('top-countries');
+            if (top_countries.length > 0) {
+                const maxCount = top_countries[0].count;
+                countriesDiv.innerHTML = top_countries.map(c => `
+                    <div class="flex items-center gap-3">
+                        <span class="text-sm font-medium text-slate-700 dark:text-slate-300 w-20">${c.country || 'Unknown'}</span>
+                        <div class="flex-1 h-2 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+                            <div class="h-full bg-primary-500 rounded-full" style="width: ${(c.count / maxCount) * 100}%"></div>
+                        </div>
+                        <span class="text-sm text-slate-500 w-10 text-right">${c.count}</span>
+                    </div>
+                `).join('');
+            } else {
+                countriesDiv.innerHTML = '<p class="text-slate-500 text-sm">No data yet</p>';
+            }
+            
+            // Browser stats
+            const browserDiv = document.getElementById('browser-stats');
+            if (browser_stats.length > 0) {
+                const total = browser_stats.reduce((sum, b) => sum + b.count, 0);
+                browserDiv.innerHTML = browser_stats.map(b => `
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-slate-700 dark:text-slate-300">${b.browser}</span>
+                        <span class="text-sm text-slate-500">${Math.round((b.count / total) * 100)}%</span>
+                    </div>
+                `).join('');
+            } else {
+                browserDiv.innerHTML = '<p class="text-slate-500 text-sm">No data yet</p>';
+            }
+            
+            // Device stats (for analytics section)
+            const deviceDiv = document.getElementById('device-stats');
+            if (device_stats.length > 0) {
+                const total = device_stats.reduce((sum, d) => sum + d.count, 0);
+                deviceDiv.innerHTML = device_stats.map(d => {
+                    const percent = Math.round((d.count / total) * 100);
+                    return `
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-slate-700 dark:text-slate-300">${d.device_type}</span>
+                                <span class="text-sm text-slate-500">${percent}% (${d.count})</span>
+                            </div>
+                            <div class="h-3 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-primary-500 to-primary-400 rounded-full" style="width: ${percent}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            
+            // Daily visits
+            const dailyDiv = document.getElementById('daily-visits');
+            if (daily_visits.length > 0) {
+                const maxVisits = Math.max(...daily_visits.map(d => d.count));
+                dailyDiv.innerHTML = daily_visits.map(d => `
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs text-slate-500 w-20">${d.date}</span>
+                        <div class="flex-1 h-4 bg-slate-100 dark:bg-slate-700 rounded overflow-hidden">
+                            <div class="h-full bg-primary-500 rounded" style="width: ${(d.count / maxVisits) * 100}%"></div>
+                        </div>
+                        <span class="text-xs text-slate-500 w-8 text-right">${d.count}</span>
+                    </div>
+                `).join('');
+            }
+            
+            lucide.createIcons();
+        }
+        
+        // Load visitors
+        async function loadVisitors(page = 1) {
+            currentVisitorsPage = page;
+            
+            try {
+                const data = await apiCall(`/admin/visitors?page=${page}&per_page=20`);
+                
+                if (data.success) {
+                    const table = document.getElementById('all-visitors-table');
+                    
+                    if (data.visitors.length > 0) {
+                        table.innerHTML = data.visitors.map(v => `
+                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50">
+                                <td class="px-6 py-4 text-sm text-slate-500">${v.id}</td>
+                                <td class="px-6 py-4 text-sm font-mono text-slate-800 dark:text-slate-200">${v.ip_address}</td>
+                                <td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">${[v.city, v.region, v.country].filter(Boolean).join(', ') || 'Unknown'}</td>
+                                <td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">${v.browser || 'Unknown'}</td>
+                                <td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">${v.os || 'Unknown'}</td>
+                                <td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">${v.device_type || 'Unknown'}</td>
+                                <td class="px-6 py-4 text-sm text-slate-500">${formatDate(v.visited_at)}</td>
+                            </tr>
+                        `).join('');
+                    } else {
+                        table.innerHTML = '<tr><td colspan="7" class="px-6 py-8 text-center text-slate-500">No visitors yet</td></tr>';
+                    }
+                    
+                    // Update pagination
+                    const { pagination } = data;
+                    document.getElementById('visitors-showing').textContent = data.visitors.length;
+                    document.getElementById('visitors-total').textContent = pagination.total;
+                    document.getElementById('visitors-prev').disabled = page <= 1;
+                    document.getElementById('visitors-next').disabled = page >= pagination.pages;
+                }
+            } catch (error) {
+                console.error('Failed to load visitors:', error);
+            }
+        }
+        
+        // Load messages
+        async function loadMessages(page = 1) {
+            currentMessagesPage = page;
+            const unreadOnly = document.getElementById('unread-filter').checked;
+            
+            try {
+                const data = await apiCall(`/admin/messages?page=${page}&per_page=10&unread=${unreadOnly}`);
+                
+                if (data.success) {
+                    const list = document.getElementById('messages-list');
+                    
+                    if (data.messages.length > 0) {
+                        list.innerHTML = data.messages.map(m => `
+                            <div class="p-6 hover:bg-slate-50 dark:hover:bg-slate-700/50 cursor-pointer ${!m.is_read ? 'bg-primary-50 dark:bg-primary-900/20' : ''}" onclick="viewMessage(${m.id})">
+                                <div class="flex items-start justify-between gap-4">
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-1">
+                                            ${!m.is_read ? '<span class="w-2 h-2 bg-primary-500 rounded-full"></span>' : ''}
+                                            <h4 class="font-medium text-slate-800 dark:text-white">${escapeHtml(m.name)}</h4>
+                                            <span class="text-sm text-slate-500">&lt;${escapeHtml(m.email)}&gt;</span>
+                                        </div>
+                                        <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2">${escapeHtml(m.message.substring(0, 150))}${m.message.length > 150 ? '...' : ''}</p>
+                                    </div>
+                                    <span class="text-xs text-slate-500 whitespace-nowrap">${formatDate(m.created_at)}</span>
+                                </div>
+                            </div>
+                        `).join('');
+                    } else {
+                        list.innerHTML = '<div class="p-6 text-center text-slate-500">No messages yet</div>';
+                    }
+                    
+                    // Update pagination
+                    const { pagination } = data;
+                    document.getElementById('messages-showing').textContent = data.messages.length;
+                    document.getElementById('messages-total').textContent = pagination.total;
+                    document.getElementById('messages-prev').disabled = page <= 1;
+                    document.getElementById('messages-next').disabled = page >= pagination.pages;
+                }
+            } catch (error) {
+                console.error('Failed to load messages:', error);
+            }
+        }
+        
+        // View message
+        async function viewMessage(id) {
+            try {
+                const data = await apiCall(`/admin/messages/${id}`);
+                
+                if (data.success) {
+                    const m = data.message;
+                    document.getElementById('message-modal-content').innerHTML = `
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <p class="text-xs text-slate-500 uppercase">From</p>
+                                    <p class="font-medium text-slate-800 dark:text-white">${escapeHtml(m.name)}</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 uppercase">Email</p>
+                                    <a href="mailto:${escapeHtml(m.email)}" class="font-medium text-primary-600 hover:underline">${escapeHtml(m.email)}</a>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 uppercase">Received</p>
+                                    <p class="text-slate-600 dark:text-slate-400">${new Date(m.created_at).toLocaleString()}</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 uppercase">IP Address</p>
+                                    <p class="text-slate-600 dark:text-slate-400">${m.ip_address || 'Unknown'}</p>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase mb-2">Message</p>
+                                <div class="p-4 bg-slate-50 dark:bg-slate-700 rounded-lg">
+                                    <p class="text-slate-800 dark:text-slate-200 whitespace-pre-wrap">${escapeHtml(m.message)}</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2 pt-4">
+                                <a href="mailto:${escapeHtml(m.email)}?subject=Re: Portfolio Contact" class="px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-lg flex items-center gap-2">
+                                    <i data-lucide="reply" class="w-4 h-4"></i>
+                                    Reply
+                                </a>
+                                <button onclick="deleteMessage(${m.id})" class="px-4 py-2 bg-red-100 hover:bg-red-200 text-red-700 rounded-lg flex items-center gap-2">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    Delete
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    document.getElementById('message-modal').classList.remove('hidden');
+                    lucide.createIcons();
+                    
+                    // Reload messages to update read status
+                    loadMessages(currentMessagesPage);
+                    loadDashboard();
+                }
+            } catch (error) {
+                console.error('Failed to load message:', error);
+            }
+        }
+        
+        function closeMessageModal() {
+            document.getElementById('message-modal').classList.add('hidden');
+        }
+        
+        async function deleteMessage(id) {
+            if (!confirm('Are you sure you want to delete this message?')) return;
+            
+            try {
+                await apiCall(`/admin/messages/${id}`, { method: 'DELETE' });
+                closeMessageModal();
+                loadMessages(currentMessagesPage);
+                loadDashboard();
+            } catch (error) {
+                console.error('Failed to delete message:', error);
+            }
+        }
+        
+        // Show section
+        function showSection(section) {
+            // Hide all sections
+            document.querySelectorAll('[id^="section-"]').forEach(s => s.classList.add('hidden'));
+            
+            // Show selected section
+            document.getElementById(`section-${section}`).classList.remove('hidden');
+            
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-primary-100', 'dark:bg-primary-900/50', 'text-primary-700', 'dark:text-primary-300');
+                btn.classList.add('text-slate-600', 'dark:text-slate-400', 'hover:bg-slate-100', 'dark:hover:bg-slate-700');
+            });
+            
+            const activeBtn = document.querySelector(`.nav-btn[onclick="showSection('${section}')"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active', 'bg-primary-100', 'dark:bg-primary-900/50', 'text-primary-700', 'dark:text-primary-300');
+                activeBtn.classList.remove('text-slate-600', 'dark:text-slate-400', 'hover:bg-slate-100', 'dark:hover:bg-slate-700');
+            }
+            
+            // Update page title
+            const titles = {
+                'overview': 'Dashboard Overview',
+                'visitors': 'Visitor Analytics',
+                'messages': 'Contact Messages',
+                'analytics': 'Detailed Analytics'
+            };
+            document.getElementById('page-title').textContent = titles[section] || 'Dashboard';
+            
+            // Load section data
+            if (section === 'visitors') loadVisitors(1);
+            if (section === 'messages') loadMessages(1);
+        }
+        
+        // Refresh data
+        function refreshData() {
+            loadDashboard();
+        }
+        
+        // Export visitors to CSV
+        async function exportVisitors() {
+            try {
+                const data = await apiCall('/admin/visitors?per_page=10000');
+                
+                if (data.success && data.visitors.length > 0) {
+                    const headers = ['ID', 'IP Address', 'Country', 'City', 'Browser', 'OS', 'Device', 'Visited At'];
+                    const rows = data.visitors.map(v => [
+                        v.id, v.ip_address, v.country, v.city, v.browser, v.os, v.device_type, v.visited_at
+                    ]);
+                    
+                    const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+                    const blob = new Blob([csv], { type: 'text/csv' });
+                    const url = URL.createObjectURL(blob);
+                    
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `visitors_${new Date().toISOString().split('T')[0]}.csv`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                }
+            } catch (error) {
+                console.error('Export failed:', error);
+            }
+        }
+        
+        // Utility functions
+        function formatDate(dateStr) {
+            if (!dateStr) return 'Unknown';
+            const date = new Date(dateStr);
+            const now = new Date();
+            const diff = now - date;
+            
+            if (diff < 60000) return 'Just now';
+            if (diff < 3600000) return `${Math.floor(diff / 60000)}m ago`;
+            if (diff < 86400000) return `${Math.floor(diff / 3600000)}h ago`;
+            if (diff < 604800000) return `${Math.floor(diff / 86400000)}d ago`;
+            
+            return date.toLocaleDateString();
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text || '';
+            return div.innerHTML;
+        }
+        
+        // Initialize
+        checkAuth();
+    </script>
+</body>
+</html>

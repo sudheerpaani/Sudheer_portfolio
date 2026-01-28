@@ -1,0 +1,67 @@
+{
+  "version": 2,
+  "name": "sudheer-portfolio",
+  "builds": [
+    {
+      "src": "api/**/*.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "*.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "assets/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/admin/login",
+      "dest": "/api/admin/login.py"
+    },
+    {
+      "src": "/api/admin/dashboard",
+      "dest": "/api/admin/dashboard.py"
+    },
+    {
+      "src": "/api/admin/visitors",
+      "dest": "/api/admin/visitors.py"
+    },
+    {
+      "src": "/api/admin/messages",
+      "dest": "/api/admin/messages.py"
+    },
+    {
+      "src": "/api/contact",
+      "dest": "/api/contact.py"
+    },
+    {
+      "src": "/api/track",
+      "dest": "/api/track.py"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        }
+      ]
+    }
+  ]
+}

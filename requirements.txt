@@ -1,0 +1,24 @@
+# Python Dependencies for Portfolio Backend
+# Install with: pip install -r requirements.txt
+
+# Web Framework
+Flask==3.0.0
+flask-cors==4.0.0
+
+# Password Hashing
+bcrypt==4.1.2
+
+# Production Server
+gunicorn==21.2.0
+
+# Database - PostgreSQL (for Vercel Postgres, Supabase, Neon)
+psycopg2-binary==2.9.9
+
+# Environment Variables
+python-dotenv==1.0.0
+
+# Geolocation (optional - for visitor location)
+geoip2==4.8.0
+
+# Rate Limiting (optional)
+flask-limiter==3.5.0

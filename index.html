@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudheer Pendem | Cyber Security Analyst & Software Engineer</title>
+    <meta name="description" content="Portfolio of Sudheer Pendem - Experienced Cyber Security Analyst & Software Engineer specializing in SOC operations, SIEM monitoring, and incident response.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        },
+                        secondary: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'blob': 'blob 7s infinite',
+                        'fade-in': 'fadeIn 0.6s ease-out forwards',
+                        'slide-up': 'slideUp 0.6s ease-out forwards',
+                        'slide-down': 'slideDown 0.6s ease-out forwards',
+                        'scale-in': 'scaleIn 0.5s ease-out forwards',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideDown: {
+                            '0%': { opacity: '0', transform: 'translateY(-30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        scaleIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.9)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px rgba(99, 102, 241, 0.5), 0 0 10px rgba(99, 102, 241, 0.3)' },
+                            '100%': { boxShadow: '0 0 20px rgba(99, 102, 241, 0.8), 0 0 30px rgba(99, 102, 241, 0.4)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        
+        .dark ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #6366f1;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4f46e5;
+        }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .dark .glass {
+            background: rgba(30, 41, 59, 0.8);
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1 0%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Animated background blobs */
+        .blob-1 {
+            animation-delay: 0s;
+        }
+        
+        .blob-2 {
+            animation-delay: 2s;
+        }
+        
+        .blob-3 {
+            animation-delay: 4s;
+        }
+        
+        /* Section reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Staggered children */
+        .stagger-children > * {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .stagger-children.active > *:nth-child(1) { animation: slideUp 0.5s ease forwards 0.1s; }
+        .stagger-children.active > *:nth-child(2) { animation: slideUp 0.5s ease forwards 0.2s; }
+        .stagger-children.active > *:nth-child(3) { animation: slideUp 0.5s ease forwards 0.3s; }
+        .stagger-children.active > *:nth-child(4) { animation: slideUp 0.5s ease forwards 0.4s; }
+        .stagger-children.active > *:nth-child(5) { animation: slideUp 0.5s ease forwards 0.5s; }
+        .stagger-children.active > *:nth-child(6) { animation: slideUp 0.5s ease forwards 0.6s; }
+        .stagger-children.active > *:nth-child(7) { animation: slideUp 0.5s ease forwards 0.7s; }
+        .stagger-children.active > *:nth-child(8) { animation: slideUp 0.5s ease forwards 0.8s; }
+        
+        /* Timeline */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -29px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #6366f1;
+            border: 3px solid #e0e7ff;
+        }
+        
+        .dark .timeline-item::before {
+            border-color: #312e81;
+        }
+        
+        /* Profile image glow */
+        .profile-glow {
+            position: relative;
+        }
+        
+        .profile-glow::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #10b981);
+            z-index: -1;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        /* Card hover effects */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15);
+        }
+        
+        .dark .card-hover:hover {
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.25);
+        }
+        
+        /* Button shine effect */
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-shine::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-shine:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+<body class="font-inter bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
+    
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 glass rounded-full px-6 py-3 shadow-lg border border-slate-200/50 dark:border-slate-700/50 transition-all duration-300">
+        <div class="flex items-center gap-8">
+            <a href="#hero" class="text-xl font-bold gradient-text">SP</a>
+            
+            <ul class="hidden md:flex items-center gap-6">
+                <li><a href="#about" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">About</a></li>
+                <li><a href="#skills" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Skills</a></li>
+                <li><a href="#projects" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Projects</a></li>
+                <li><a href="#experience" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Experience</a></li>
+                <li><a href="#education" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Education</a></li>
+                <li><a href="#contact" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Contact</a></li>
+            </ul>
+            
+            <button id="theme-toggle" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                <i data-lucide="sun" class="w-5 h-5 dark:hidden text-amber-500"></i>
+                <i data-lucide="moon" class="w-5 h-5 hidden dark:block text-slate-300"></i>
+            </button>
+            
+            <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm hidden">
+        <div class="fixed right-0 top-0 h-full w-64 bg-white dark:bg-slate-800 shadow-xl p-6">
+            <button id="mobile-menu-close" class="absolute top-4 right-4 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <ul class="mt-12 space-y-4">
+                <li><a href="#about" class="mobile-nav-link block py-2 text-lg font-medium hover:text-primary-600 dark:hover:text-primary-400 transition-colors">About</a></li>
+                <li><a href="#skills" class="mobile-nav-link block py-2 text-lg font-medium hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Skills</a></li>
+                <li><a href="#projects" class="mobile-nav-link block py-2 text-lg font-medium hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Projects</a></li>
+                <li><a href="#experience" class="mobile-nav-link block py-2 text-lg font-medium hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Experience</a></li>
+                <li><a href="#education" class="mobile-nav-link block py-2 text-lg font-medium hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Education</a></li>
+                <li><a href="#contact" class="mobile-nav-link block py-2 text-lg font-medium hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <!-- Animated Background Blobs -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="blob-1 absolute top-20 -left-20 w-72 h-72 bg-primary-300/30 dark:bg-primary-600/20 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-xl animate-blob"></div>
+            <div class="blob-2 absolute top-40 -right-20 w-72 h-72 bg-secondary-300/30 dark:bg-secondary-600/20 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-xl animate-blob"></div>
+            <div class="blob-3 absolute -bottom-20 left-1/2 w-72 h-72 bg-purple-300/30 dark:bg-purple-600/20 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-xl animate-blob"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 py-20 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <!-- Profile Image -->
+                <div class="mb-8 animate-scale-in">
+                    <div class="relative inline-block">
+                        <div class="w-40 h-40 md:w-48 md:h-48 rounded-full bg-gradient-to-r from-primary-500 to-secondary-500 p-1 mx-auto shadow-xl animate-glow">
+                            <!-- Fallback: Initials Avatar (shown by default, hidden when image loads) -->
+                            <div id="avatar-fallback" class="w-full h-full rounded-full bg-gradient-to-br from-primary-600 to-secondary-600 flex items-center justify-center">
+                                <span class="text-4xl md:text-5xl font-bold text-white">SP</span>
+                            </div>
+                            <!-- Profile Image (hidden by default, shown when loaded) -->
+                            <img src="/assets/images/sudheer.jpeg" 
+                                 alt="Sudheer Pendem" 
+                                 id="profile-img"
+                                 class="w-full h-full rounded-full object-cover bg-white dark:bg-slate-800 absolute inset-0 opacity-0 transition-opacity duration-300"
+                                 onload="this.classList.remove('opacity-0'); document.getElementById('avatar-fallback').style.display='none';"
+                                 onerror="this.style.display='none';">
+                        </div>
+                        <div class="absolute -bottom-2 -right-2 w-12 h-12 bg-green-500 rounded-full border-4 border-white dark:border-slate-900 flex items-center justify-center">
+                            <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="animate-fade-in">
+                    <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 mb-4">Hello, World! 👋</p>
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 animate-slide-up" style="animation-delay: 0.2s;">
+                    Hi, I'm <span class="gradient-text">Sudheer Pendem</span>
+                </h1>
+                
+                <div class="flex flex-wrap justify-center items-center gap-2 md:gap-4 mb-8 animate-slide-up" style="animation-delay: 0.4s;">
+                    <span class="px-4 py-2 bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 rounded-full text-sm md:text-base font-medium">
+                        <i data-lucide="shield" class="w-4 h-4 inline mr-1"></i>
+                        Cyber Security Analyst
+                    </span>
+                    <span class="px-4 py-2 bg-secondary-100 dark:bg-secondary-900/50 text-secondary-700 dark:text-secondary-300 rounded-full text-sm md:text-base font-medium">
+                        <i data-lucide="code-2" class="w-4 h-4 inline mr-1"></i>
+                        Software Engineer
+                    </span>
+                    <span class="px-4 py-2 bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 rounded-full text-sm md:text-base font-medium">
+                        <i data-lucide="monitor" class="w-4 h-4 inline mr-1"></i>
+                        SOC Analyst
+                    </span>
+                </div>
+                
+                <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-10 animate-slide-up" style="animation-delay: 0.6s;">
+                    Protecting digital assets through proactive threat detection, incident response, and secure system design. Building robust security solutions for the modern digital landscape.
+                </p>
+                
+                <div class="flex flex-wrap justify-center gap-4 animate-slide-up" style="animation-delay: 0.8s;">
+                    <a href="#contact" class="btn-shine px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white rounded-full font-semibold shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 transition-all duration-300 flex items-center gap-2">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                        Contact Me
+                    </a>
+                    <a href="/assets/resume/Sudheer_Pendem.pdf" 
+                       download="Sudheer_Pendem_Resume.pdf"
+                       class="px-8 py-4 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-white rounded-full font-semibold shadow-lg border border-slate-200 dark:border-slate-700 transition-all duration-300 flex items-center gap-2">
+                        <i data-lucide="download" class="w-5 h-5"></i>
+                        Download Resume
+                    </a>
+                </div>
+                
+                <!-- Scroll indicator -->
+                <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+                    <a href="#about" class="text-slate-400 hover:text-primary-500 transition-colors">
+                        <i data-lucide="chevron-down" class="w-8 h-8"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white dark:bg-slate-800/50">
+        <div class="container mx-auto px-6">
+            <div class="reveal max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                        About <span class="gradient-text">Me</span>
+                    </h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-primary-500 to-secondary-500 mx-auto rounded-full"></div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <!-- Profile Image -->
+                    <div class="flex justify-center">
+                        <div class="profile-glow w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden">
+                            <div class="w-full h-full bg-gradient-to-br from-primary-400 to-secondary-400 flex items-center justify-center">
+                                <i data-lucide="user" class="w-32 h-32 text-white"></i>
+                                <img src="/assets/images/sudheer.jpeg" 
+                                 alt="Sudheer Pendem" 
+                                 id="profile-img"
+                                 class="w-full h-full rounded-full object-cover bg-white dark:bg-slate-800 absolute inset-0 opacity-0 transition-opacity duration-300"
+                                 onload="this.classList.remove('opacity-0'); document.getElementById('avatar-fallback').style.display='none';"
+                                 onerror="this.style.display='none';">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- About Content -->
+                    <div class="space-y-6">
+                        <h3 class="text-2xl font-bold text-slate-800 dark:text-white">
+                            Cyber Security Professional & Developer
+                        </h3>
+                        
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                            With over <span class="font-semibold text-primary-600 dark:text-primary-400">4.10+ years</span> of experience in 24×7 SOC environments, I specialize in SIEM monitoring, incident response, and threat detection. My expertise spans across multiple security frameworks including NIST and MITRE ATT&CK.
+                        </p>
+                        
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                            I'm passionate about cybersecurity operations and continuously improving security postures. My role involves analyzing complex security events, managing incident escalations, and implementing effective security measures to protect organizational assets.
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-4 pt-4">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2 bg-primary-100 dark:bg-primary-900/50 rounded-lg">
+                                    <i data-lucide="briefcase" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-slate-800 dark:text-white">4.10+</p>
+                                    <p class="text-sm text-slate-500 dark:text-slate-400">Years Experience</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="p-2 bg-secondary-100 dark:bg-secondary-900/50 rounded-lg">
+                                    <i data-lucide="shield-check" class="w-5 h-5 text-secondary-600 dark:text-secondary-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-slate-800 dark:text-white">1000+</p>
+                                    <p class="text-sm text-slate-500 dark:text-slate-400">Incidents Handled</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-slate-50 dark:bg-slate-900">
+        <div class="container mx-auto px-6">
+            <div class="reveal max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                        My <span class="gradient-text">Skills</span>
+                    </h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-primary-500 to-secondary-500 mx-auto rounded-full"></div>
+                    <p class="mt-4 text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+                        A comprehensive toolkit for cybersecurity operations and software development
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 stagger-children">
+                    <!-- Threat Detection & Incident Response -->
+                    <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-slate-700">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="p-3 bg-blue-100 dark:bg-blue-900/50 rounded-xl">
+                                <i data-lucide="alert-triangle" class="w-6 h-6 text-blue-600 dark:text-blue-400"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 dark:text-white">Threat Detection</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-full text-sm">Log Analysis</span>
+                            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-full text-sm">Malware Analysis</span>
+                            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-full text-sm">Threat Hunting</span>
+                            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-full text-sm">MITRE ATT&CK</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Incident Response -->
+                    <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-slate-700">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="p-3 bg-green-100 dark:bg-green-900/50 rounded-xl">
+                                <i data-lucide="activity" class="w-6 h-6 text-green-600 dark:text-green-400"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 dark:text-white">Incident Response</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-full text-sm">SOC Operations</span>
+                            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-full text-sm">Triage</span>
+                            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-full text-sm">Forensics</span>
+                            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-full text-sm">Remediation</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Cyber Security Tools -->
+                    <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-slate-700 md:col-span-2">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="p-3 bg-red-100 dark:bg-red-900/50 rounded-xl">
+                                <i data-lucide="shield" class="w-6 h-6 text-red-600 dark:text-red-400"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 dark:text-white">Cyber Security & Tools</h3>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">SIEM</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1.5 bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 rounded-full text-sm">Splunk</span>
+                                    <span class="px-3 py-1.5 bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 rounded-full text-sm">Azure Sentinel</span>
+                                    <span class="px-3 py-1.5 bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 rounded-full text-sm">Google Chronicle</span>
+                                    <span class="px-3 py-1.5 bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 rounded-full text-sm">IBM QRadar</span>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">EDR</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1.5 bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 rounded-full text-sm">CrowdStrike Falcon</span>
+                                    <span class="px-3 py-1.5 bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 rounded-full text-sm">SentinelOne</span>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Vulnerability & Ticketing</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1.5 bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 rounded-full text-sm">Nessus</span>
+                                    <span class="px-3 py-1.5 bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 rounded-full text-sm">ServiceNow</span>
+                                    <span class="px-3 py-1.5 bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 rounded-full text-sm">Jira</span>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Firewall & Email Security</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1.5 bg-cyan-100 dark:bg-cyan-900/50 text-cyan-700 dark:text-cyan-300 rounded-full text-sm">Sophos</span>
+                                    <span class="px-3 py-1.5 bg-cyan-100 dark:bg-cyan-900/50 text-cyan-700 dark:text-cyan-300 rounded-full text-sm">Palo Alto</span>
+                                    <span class="px-3 py-1.5 bg-cyan-100 dark:bg-cyan-900/50 text-cyan-700 dark:text-cyan-300 rounded-full text-sm">Microsoft Defender</span>
+                                    <span class="px-3 py-1.5 bg-cyan-100 dark:bg-cyan-900/50 text-cyan-700 dark:text-cyan-300 rounded-full text-sm">Ironscales</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Soft Skills -->
+                    <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-slate-700 md:col-span-2 lg:col-span-4">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="p-3 bg-secondary-100 dark:bg-secondary-900/50 rounded-xl">
+                                <i data-lucide="users" class="w-6 h-6 text-secondary-600 dark:text-secondary-400"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 dark:text-white">Soft Skills</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <div class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-full">
+                                <i data-lucide="search" class="w-4 h-4 text-primary-500"></i>
+                                <span class="text-slate-700 dark:text-slate-300 text-sm">Incident Analysis</span>
+                            </div>
+                            <div class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-full">
+                                <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i>
+                                <span class="text-slate-700 dark:text-slate-300 text-sm">Problem Solving</span>
+                            </div>
+                            <div class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-full">
+                                <i data-lucide="users-2" class="w-4 h-4 text-blue-500"></i>
+                                <span class="text-slate-700 dark:text-slate-300 text-sm">Team Collaboration</span>
+                            </div>
+                            <div class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-full">
+                                <i data-lucide="file-text" class="w-4 h-4 text-green-500"></i>
+                                <span class="text-slate-700 dark:text-slate-300 text-sm">Documentation & Reporting</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white dark:bg-slate-800/50">
+        <div class="container mx-auto px-6">
+            <div class="reveal max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                        Featured <span class="gradient-text">Projects</span>
+                    </h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-primary-500 to-secondary-500 mx-auto rounded-full"></div>
+                    <p class="mt-4 text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+                        Security-focused projects showcasing expertise in SOC operations and threat detection
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8 stagger-children">
+                    <!-- Project 1 -->
+                    <div class="card-hover group bg-slate-50 dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-700">
+                        <div class="h-48 bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center">
+                            <i data-lucide="shield-alert" class="w-20 h-20 text-white/80 group-hover:scale-110 transition-transform duration-300"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-3">SOC Automation Dashboard</h3>
+                            <p class="text-slate-600 dark:text-slate-400 mb-4">
+                                Built an automated security operations dashboard integrating SIEM alerts, threat intelligence feeds, and incident response workflows for real-time monitoring.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 rounded text-xs">Python</span>
+                                <span class="px-2 py-1 bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 rounded text-xs">Splunk API</span>
+                                <span class="px-2 py-1 bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 rounded text-xs">JavaScript</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="#" class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                                    <i data-lucide="github" class="w-4 h-4"></i>
+                                    Code
+                                </a>
+                                <a href="#" class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 2 -->
+                    <div class="card-hover group bg-slate-50 dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-700">
+                        <div class="h-48 bg-gradient-to-br from-secondary-500 to-secondary-700 flex items-center justify-center">
+                            <i data-lucide="scan-search" class="w-20 h-20 text-white/80 group-hover:scale-110 transition-transform duration-300"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-3">Phishing Email Analyzer</h3>
+                            <p class="text-slate-600 dark:text-slate-400 mb-4">
+                                Developed an automated phishing email analysis tool that extracts IOCs, checks URLs against threat databases, and generates comprehensive security reports.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-secondary-100 dark:bg-secondary-900/50 text-secondary-700 dark:text-secondary-300 rounded text-xs">Python</span>
+                                <span class="px-2 py-1 bg-secondary-100 dark:bg-secondary-900/50 text-secondary-700 dark:text-secondary-300 rounded text-xs">VirusTotal API</span>
+                                <span class="px-2 py-1 bg-secondary-100 dark:bg-secondary-900/50 text-secondary-700 dark:text-secondary-300 rounded text-xs">REST APIs</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="#" class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                                    <i data-lucide="github" class="w-4 h-4"></i>
+                                    Code
+                                </a>
+                                <a href="#" class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 3 -->
+                    <div class="card-hover group bg-slate-50 dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-700">
+                        <div class="h-48 bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center">
+                            <i data-lucide="activity" class="w-20 h-20 text-white/80 group-hover:scale-110 transition-transform duration-300"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-3">Threat Intelligence Platform</h3>
+                            <p class="text-slate-600 dark:text-slate-400 mb-4">
+                                Created a centralized threat intelligence aggregator that collects, correlates, and visualizes threat data from multiple sources for proactive defense.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 rounded text-xs">Python</span>
+                                <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 rounded text-xs">SQL</span>
+                                <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 rounded text-xs">MITRE ATT&CK</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="#" class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                                    <i data-lucide="github" class="w-4 h-4"></i>
+                                    Code
+                                </a>
+                                <a href="#" class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 4 -->
+                    <div class="card-hover group bg-slate-50 dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-700">
+                        <div class="h-48 bg-gradient-to-br from-orange-500 to-orange-700 flex items-center justify-center">
+                            <i data-lucide="file-lock-2" class="w-20 h-20 text-white/80 group-hover:scale-110 transition-transform duration-300"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-3">Incident Response Playbook</h3>
+                            <p class="text-slate-600 dark:text-slate-400 mb-4">
+                                Designed and documented comprehensive incident response procedures aligned with NIST framework, including automated runbooks for common security scenarios.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 rounded text-xs">NIST Framework</span>
+                                <span class="px-2 py-1 bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 rounded text-xs">ServiceNow</span>
+                                <span class="px-2 py-1 bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 rounded text-xs">Documentation</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="#" class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                                    <i data-lucide="github" class="w-4 h-4"></i>
+                                    Code
+                                </a>
+                                <a href="#" class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 bg-slate-50 dark:bg-slate-900">
+        <div class="container mx-auto px-6">
+            <div class="reveal max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                        Work <span class="gradient-text">Experience</span>
+                    </h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-primary-500 to-secondary-500 mx-auto rounded-full"></div>
+                </div>
+                
+                <div class="relative border-l-2 border-primary-200 dark:border-primary-800 pl-8 space-y-12 stagger-children">
+                    <!-- Experience 1 -->
+                    <div class="timeline-item relative">
+                        <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-slate-700">
+                            <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-slate-800 dark:text-white">INM Engineer – Cyber Security Analyst</h3>
+                                    <p class="text-primary-600 dark:text-primary-400 font-medium">Quess Corp Ltd</p>
+                                    <p class="text-sm text-slate-500 dark:text-slate-400">Client: Vodafone Idea Ltd (SNOC)</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="inline-flex items-center gap-1 px-3 py-1 bg-secondary-100 dark:bg-secondary-900/50 text-secondary-700 dark:text-secondary-300 rounded-full text-sm">
+                                        <i data-lucide="calendar" class="w-3 h-3"></i>
+                                        Oct 2022 – Present
+                                    </span>
+                                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                                        <i data-lucide="map-pin" class="w-3 h-3 inline"></i>
+                                        Hyderabad, India
+                                    </p>
+                                </div>
+                            </div>
+                            <ul class="space-y-2 text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-secondary-500 flex-shrink-0 mt-0.5"></i>
+                                    <span>24×7 SIEM monitoring using Splunk, Azure Sentinel, Google Chronicle, and IBM QRadar</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-secondary-500 flex-shrink-0 mt-0.5"></i>
+                                    <span>Incident handling and escalation for P1/P2 security events</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-secondary-500 flex-shrink-0 mt-0.5"></i>
+                                    <span>Email security analysis using Microsoft Defender and Ironscales</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-secondary-500 flex-shrink-0 mt-0.5"></i>
+                                    <span>IAM and VIP access management across enterprise systems</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-secondary-500 flex-shrink-0 mt-0.5"></i>
+                                    <span>SOC metrics reporting and continuous improvement initiatives</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Experience 2 -->
+                    <div class="timeline-item relative">
+                        <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-slate-700">
+                            <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-slate-800 dark:text-white">SOC Analyst</h3>
+                                    <p class="text-primary-600 dark:text-primary-400 font-medium">Smartel Telecom Services Ltd</p>
+                                    <p class="text-sm text-slate-500 dark:text-slate-400">Client: Vodafone Idea Ltd (GSOC)</p>
+                                </div>
+                                <span class="inline-flex items-center gap-1 px-3 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-full text-sm">
+                                    <i data-lucide="calendar" class="w-3 h-3"></i>
+                                    Oct 2021 – Sep 2022
+                                </span>
+                            </div>
+                            <ul class="space-y-2 text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-secondary-500 flex-shrink-0 mt-0.5"></i>
+                                    <span>Security event monitoring and alert triage in GSOC environment</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-secondary-500 flex-shrink-0 mt-0.5"></i>
+                                    <span>Threat detection and incident response operations</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-secondary-500 flex-shrink-0 mt-0.5"></i>
+                                    <span>Collaborative security analysis with cross-functional teams</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Experience 3 -->
+                    <div class="timeline-item relative">
+                        <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-slate-700">
+                            <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-slate-800 dark:text-white">Data Entry Operator</h3>
+                                    <p class="text-primary-600 dark:text-primary-400 font-medium">Mohan Spintex India Ltd</p>
+                                </div>
+                                <span class="inline-flex items-center gap-1 px-3 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-full text-sm">
+                                    <i data-lucide="calendar" class="w-3 h-3"></i>
+                                    Nov 2020 – Jun 2021
+                                </span>
+                            </div>
+                            <ul class="space-y-2 text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-secondary-500 flex-shrink-0 mt-0.5"></i>
+                                    <span>Data management and documentation processes</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-secondary-500 flex-shrink-0 mt-0.5"></i>
+                                    <span>Accuracy-focused data entry and validation</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 bg-white dark:bg-slate-800/50">
+        <div class="container mx-auto px-6">
+            <div class="reveal max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                        <span class="gradient-text">Education</span>
+                    </h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-primary-500 to-secondary-500 mx-auto rounded-full"></div>
+                </div>
+                
+                <div class="card-hover bg-slate-50 dark:bg-slate-800 rounded-2xl p-8 shadow-lg border border-slate-200 dark:border-slate-700 max-w-2xl mx-auto">
+                    <div class="flex items-start gap-6">
+                        <div class="p-4 bg-primary-100 dark:bg-primary-900/50 rounded-2xl flex-shrink-0">
+                            <i data-lucide="graduation-cap" class="w-10 h-10 text-primary-600 dark:text-primary-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800 dark:text-white mb-2">
+                                Bachelor of Technology (B.Tech)
+                            </h3>
+                            <p class="text-lg text-primary-600 dark:text-primary-400 font-medium mb-2">
+                                Electronics and Communication Engineering (ECE)
+                            </p>
+                            <p class="text-slate-600 dark:text-slate-400 mb-4">
+                                <i data-lucide="building-2" class="w-4 h-4 inline mr-1"></i>
+                                JNTU, Andhra Pradesh
+                            </p>
+                            <p class="text-slate-500 dark:text-slate-400 text-sm">
+                                Studied core electronics concepts with additional focus on computer networks and digital systems, laying the foundation for a career in cybersecurity.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-slate-50 dark:bg-slate-900">
+        <div class="container mx-auto px-6">
+            <div class="reveal max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                        Get In <span class="gradient-text">Touch</span>
+                    </h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-primary-500 to-secondary-500 mx-auto rounded-full"></div>
+                    <p class="mt-4 text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+                        Have a project in mind or want to discuss cybersecurity opportunities? Feel free to reach out!
+                    </p>
+                </div>
+                
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <!-- Contact Form -->
+                    <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg border border-slate-200 dark:border-slate-700">
+                        <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-6">Send a Message</h3>
+                        <form id="contact-form" class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Your Name</label>
+                                <input type="text" id="name" name="name" required
+                                    class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all text-slate-800 dark:text-white placeholder-slate-400"
+                                    placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Email Address</label>
+                                <input type="email" id="email" name="email" required
+                                    class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all text-slate-800 dark:text-white placeholder-slate-400"
+                                    placeholder="john@example.com">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Message</label>
+                                <textarea id="message" name="message" rows="5" required
+                                    class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all text-slate-800 dark:text-white placeholder-slate-400 resize-none"
+                                    placeholder="Your message here..."></textarea>
+                            </div>
+                            <button type="submit"
+                                class="btn-shine w-full px-6 py-4 bg-primary-600 hover:bg-primary-700 text-white rounded-xl font-semibold shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 transition-all duration-300 flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                                Send Message
+                            </button>
+                        </form>
+                        
+                        <!-- Success Message -->
+                        <div id="form-success" class="hidden mt-6 p-4 bg-secondary-100 dark:bg-secondary-900/50 text-secondary-700 dark:text-secondary-300 rounded-xl text-center">
+                            <i data-lucide="check-circle" class="w-6 h-6 mx-auto mb-2"></i>
+                            <p class="font-medium">Message sent successfully!</p>
+                            <p class="text-sm">I'll get back to you soon.</p>
+                        </div>
+                        
+                        <!-- Error Message -->
+                        <div id="form-error" class="hidden mt-6 p-4 bg-red-100 dark:bg-red-900/50 text-red-700 dark:text-red-300 rounded-xl text-center">
+                            <i data-lucide="alert-circle" class="w-6 h-6 mx-auto mb-2"></i>
+                            <p class="font-medium">Something went wrong. Please try again.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Info -->
+                    <div class="space-y-8">
+                        <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-slate-700">
+                            <div class="flex items-center gap-4">
+                                <div class="p-3 bg-primary-100 dark:bg-primary-900/50 rounded-xl">
+                                    <i data-lucide="mail" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-800 dark:text-white">Email</h4>
+                                    <a href="mailto:sudheerpaani2426@gmail.com" class="text-slate-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                                        sudheerpaani2426@gmail.com
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-slate-700">
+                            <div class="flex items-center gap-4">
+                                <div class="p-3 bg-secondary-100 dark:bg-secondary-900/50 rounded-xl">
+                                    <i data-lucide="map-pin" class="w-6 h-6 text-secondary-600 dark:text-secondary-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-800 dark:text-white">Location</h4>
+                                    <p class="text-slate-600 dark:text-slate-400">Hyderabad, India</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-semibold text-slate-800 dark:text-white mb-4">Connect with me</h4>
+                            <div class="flex gap-4">
+                                <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                                    class="p-3 bg-slate-100 dark:bg-slate-700 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors group">
+                                    <i data-lucide="github" class="w-6 h-6 text-slate-700 dark:text-slate-300 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors"></i>
+                                </a>
+                                <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer"
+                                    class="p-3 bg-slate-100 dark:bg-slate-700 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors group">
+                                    <i data-lucide="linkedin" class="w-6 h-6 text-slate-700 dark:text-slate-300 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors"></i>
+                                </a>
+                                <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer"
+                                    class="p-3 bg-slate-100 dark:bg-slate-700 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors group">
+                                    <i data-lucide="twitter" class="w-6 h-6 text-slate-700 dark:text-slate-300 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Availability Status -->
+                        <div class="bg-gradient-to-r from-primary-500 to-secondary-500 rounded-2xl p-6 text-white">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="relative flex h-3 w-3">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+                                </span>
+                                <span class="font-semibold">Available for Opportunities</span>
+                            </div>
+                            <p class="text-white/80 text-sm">
+                                Open to discussing new cybersecurity roles and exciting projects.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 dark:bg-slate-950 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <a href="#hero" class="text-2xl font-bold gradient-text">Sudheer Pendem</a>
+                    <p class="text-slate-400 mt-2">Cyber Security Analyst | Software Engineer</p>
+                </div>
+                
+                <div class="flex items-center gap-6">
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                        class="text-slate-400 hover:text-white transition-colors">
+                        <i data-lucide="github" class="w-5 h-5"></i>
+                    </a>
+                    <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer"
+                        class="text-slate-400 hover:text-white transition-colors">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                    <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer"
+                        class="text-slate-400 hover:text-white transition-colors">
+                        <i data-lucide="twitter" class="w-5 h-5"></i>
+                    </a>
+                    <a href="mailto:sudheerpaani2426@gmail.com"
+                        class="text-slate-400 hover:text-white transition-colors">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center">
+                <p class="text-slate-400 text-sm">
+                    © <span id="current-year"></span> Sudheer Pendem. All rights reserved.
+                </p>
+                <p class="text-slate-500 text-sm mt-2">
+                    Built with ❤️ by Sudheer
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Track visitor on page load
+        (function() {
+            try {
+                const visitorData = {
+                    page: window.location.pathname,
+                    referrer: document.referrer,
+                    screen: `${screen.width}x${screen.height}`,
+                    language: navigator.language,
+                    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
+                };
+                
+                fetch('/api/track', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(visitorData)
+                }).catch(() => {});
+            } catch (e) {}
+        })();
+        
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Set current year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Theme toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or default to system preference
+        const getTheme = () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                return savedTheme;
+            }
+            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        };
+        
+        // Apply theme
+        const applyTheme = (theme) => {
+            if (theme === 'dark') {
+                html.classList.add('dark');
+            } else {
+                html.classList.remove('dark');
+            }
+            localStorage.setItem('theme', theme);
+        };
+        
+        // Initialize theme
+        applyTheme(getTheme());
+        
+        // Toggle theme
+        themeToggle.addEventListener('click', () => {
+            const newTheme = html.classList.contains('dark') ? 'light' : 'dark';
+            applyTheme(newTheme);
+            lucide.createIcons();
+        });
+        
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            document.body.style.overflow = '';
+        });
+        
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // Navigation scroll effect
+        const navbar = document.getElementById('navbar');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section[id]');
+        
+        // Highlight active nav link on scroll
+        const highlightNavLink = () => {
+            const scrollY = window.pageYOffset;
+            
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - 100;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('text-primary-600', 'dark:text-primary-400');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('text-primary-600', 'dark:text-primary-400');
+                        }
+                    });
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', highlightNavLink);
+        
+        // Reveal sections on scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        const staggerElements = document.querySelectorAll('.stagger-children');
+        
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = 150;
+                
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+            
+            staggerElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = 150;
+                
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+        
+        // Contact form submission
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+        const formError = document.getElementById('form-error');
+        
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            
+            // Show loading state
+            submitBtn.innerHTML = '<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> Sending...';
+            submitBtn.disabled = true;
+            lucide.createIcons();
+            
+            // Hide previous messages
+            formSuccess.classList.add('hidden');
+            if (formError) formError.classList.add('hidden');
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value
+            };
+            
+            try {
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok && result.success) {
+                    // Success
+                    contactForm.reset();
+                    formSuccess.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        formSuccess.classList.add('hidden');
+                    }, 5000);
+                } else {
+                    // Server returned an error
+                    throw new Error(result.message || 'Failed to send message');
+                }
+            } catch (error) {
+                console.error('Contact form error:', error);
+                
+                // Show error message
+                if (formError) {
+                    formError.textContent = error.message || 'Something went wrong. Please try again.';
+                    formError.classList.remove('hidden');
+                } else {
+                    alert(error.message || 'Something went wrong. Please try again.');
+                }
+            } finally {
+                // Reset button
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+                lucide.createIcons();
+            }
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
